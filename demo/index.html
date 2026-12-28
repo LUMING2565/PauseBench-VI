@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PauseBench VI · 听评台</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1140px;background:#f4f5ef;color:#163633;font:15px/1.6 system-ui;padding:3vw}header,nav,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #bccbc2;padding-bottom:16px}strong{font-size:21px}small,b{letter-spacing:1px}h1{font-size:clamp(24px,4vw,42px);margin:30px 0 0}p{color:#526763}button,select,input{font:inherit;padding:8px 12px;border:1px solid #bbccc1;border-radius:7px;background:white;color:inherit;max-width:100%}button{cursor:pointer}button:hover,.primary{background:#164c43;color:white}main{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}article{padding:24px;border:1px solid #d2dcd2;border-radius:16px;background:white;min-width:0}article+article{background:#e4f2e9}h2{min-height:110px;line-height:1.45;font-size:22px;font-weight:500}em{color:#df601b;font-weight:bold}audio{width:100%}.bar{height:22px;background:#ccdcd5;position:relative;margin:14px 0;border-radius:5px;overflow:hidden}.bar i{position:absolute;background:#51877d;height:100%}.bar i.t{background:#dc682b}article button{font-size:13px;margin:3px}footer{padding:18px 0;border-top:1px solid #bccbc2}#note{flex:1}a{color:inherit}@media(max-width:720px){main{grid-template-columns:1fr}h2{min-height:0}}</style>
+<header><strong>◖)))　PauseBench <small>VI</small></strong><span>越南语客服　 /　eSpeak NG　 /　v1.0</span></header>
+<h1>一句话，两种停顿</h1>
+<p id="summary"></p>
+<nav><select id="filter"><option value="">全部场景</option><option value="risk">B 仍有告警</option><option value="test">留出集</option></select><button id="prev">←</button><select id="pick"></select><button id="next">→</button><span id="count"></span></nav>
+<main></main>
+<p>橙线标出模板目标边界。色带显示低能量区间，点击时间可从前 0.4 秒试听。规则告警仅供复核。</p>
+<footer><select id="vote"><option value="">听后选择</option><option>A 更自然</option><option>B 更自然</option><option>无明显差异</option><option>无法判断</option></select><input id="note" placeholder="记录听感、断裂位置或歧义"><button class="primary" id="record">记录本条</button><button id="download">导出记录</button></footer>
+<small id="statusText">记录仅保留在本页内存中，关闭前请导出。　</small><a href="../reports/ab.md">实验报告</a>
+<script src="results.js"></script><script>
+const $=s=>document.querySelector(s),pick=$('#pick'),filter=$('#filter'),votes={}
+const test=rows.filter(r=>r.split==='test')
+$('#summary').textContent=rows.length+' 对合成音频 · '+test.length+' 条留出话术中，规则通过数从 '+test.filter(r=>!r.jA.flags.length).length+' 变为 '+test.filter(r=>!r.jB.flags.length).length+'。人工听感待验证。'
+for(let g of new Set(rows.map(r=>r.group)))filter.add(new Option(g,g))
+function list(id){
+pick.replaceChildren()
+for(let r of rows)if(!filter.value||r.group===filter.value||r.split===filter.value||filter.value==='risk'&&r.jB.flags.length)pick.add(new Option(r.id+' · '+r.group,r.id))
+if(id)pick.value=id
+show()}
+function show(){
+let r=rows.find(x=>x.id===pick.value)
+$('#count').textContent=(pick.selectedIndex+1)+' / '+pick.length+'　'+(r.split==='test'?'留出':'开发')
+$('main').replaceChildren()
+for(let k of 'AB'){
+let j=r['j'+k],box=document.createElement('article')
+box.innerHTML='<b>'+k+(k==='A'?'　压力输入':'　标点修复')+'</b><h2>'+r[k].split(' ').map((w,i)=>w+(i+1===r.target?' <em>│</em>':'')).join(' ')+'</h2><audio controls preload="metadata"></audio><div class="bar"></div><strong>目标　'+(j.ms?j.ms+' ms':'未检出')+'</strong><p>'+j.risk+'　'+(j.flags.join(' · ')||'规则通过')+'</p>'
+let a=box.querySelector('audio')
+if(r.play)a.src='audio/'+r.id+k+'.wav';else a.replaceWith('使用 --all 生成完整音频')
+a.onplay=()=>document.querySelectorAll('audio').forEach(x=>{if(x!==a)x.pause()})
+for(let g of j.gaps){
+let i=document.createElement('i');i.className=g.after===r.target?'t':''
+i.style.left=100*g.begin/j.duration+'%';i.style.width=100*(g.end-g.begin)/j.duration+'%';box.querySelector('.bar').append(i)
+let b=document.createElement('button');b.textContent=(g.after?r[k].split(' ')[g.after-1]:'?')+' · '+g.begin+'–'+g.end+' ms'
+b.onclick=()=>{a.currentTime=Math.max(0,g.begin/1000-.4);a.play()};if(r.play)box.append(b)}
+$('main').append(box)}
+$('#vote').value=votes[r.id]?.vote||'';$('#note').value=votes[r.id]?.note||''}
+filter.onchange=()=>list();pick.onchange=show
+function step(d){pick.selectedIndex=(pick.selectedIndex+d+pick.length)%pick.length;show()}
+$('#next').onclick=()=>step(1);$('#prev').onclick=()=>step(-1)
+$('#record').onclick=()=>{if(!$('#vote').value)return alert('请选择听感');votes[pick.value]={vote:$('#vote').value,note:$('#note').value};$('#statusText').textContent='已记录 '+Object.keys(votes).length+' 条，关闭前请导出。　'}
+$('#download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(votes,null,2)]));a.download='ratings.json';a.click()}
+list('VI-28-00')
+</script></html>

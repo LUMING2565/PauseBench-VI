@@ -1,0 +1,278 @@
+[
+  {
+    "split": "train",
+    "params": {
+      "relative": 0.002,
+      "min_ms": 50
+    },
+    "tp": 591,
+    "fp": 28,
+    "fn": 9,
+    "f1": 0.96965,
+    "recall_both": 0.96667
+  },
+  {
+    "split": "train",
+    "params": {
+      "relative": 0.002,
+      "min_ms": 75
+    },
+    "tp": 591,
+    "fp": 4,
+    "fn": 9,
+    "f1": 0.98912,
+    "recall_both": 0.96667
+  },
+  {
+    "split": "train",
+    "params": {
+      "relative": 0.002,
+      "min_ms": 90
+    },
+    "tp": 470,
+    "fp": 4,
+    "fn": 130,
+    "f1": 0.87523,
+    "recall_both": 0.765
+  },
+  {
+    "split": "train",
+    "params": {
+      "relative": 0.006,
+      "min_ms": 50
+    },
+    "tp": 580,
+    "fp": 58,
+    "fn": 20,
+    "f1": 0.937,
+    "recall_both": 0.925
+  },
+  {
+    "split": "train",
+    "params": {
+      "relative": 0.006,
+      "min_ms": 75
+    },
+    "tp": 580,
+    "fp": 7,
+    "fn": 20,
+    "f1": 0.97725,
+    "recall_both": 0.925
+  },
+  {
+    "split": "train",
+    "params": {
+      "relative": 0.006,
+      "min_ms": 90
+    },
+    "tp": 461,
+    "fp": 4,
+    "fn": 139,
+    "f1": 0.86573,
+    "recall_both": 0.72667
+  },
+  {
+    "split": "train",
+    "params": {
+      "relative": 0.012,
+      "min_ms": 50
+    },
+    "tp": 571,
+    "fp": 53,
+    "fn": 29,
+    "f1": 0.93301,
+    "recall_both": 0.90333
+  },
+  {
+    "split": "train",
+    "params": {
+      "relative": 0.012,
+      "min_ms": 75
+    },
+    "tp": 571,
+    "fp": 27,
+    "fn": 29,
+    "f1": 0.95326,
+    "recall_both": 0.90333
+  },
+  {
+    "split": "train",
+    "params": {
+      "relative": 0.012,
+      "min_ms": 90
+    },
+    "tp": 459,
+    "fp": 19,
+    "fn": 141,
+    "f1": 0.85158,
+    "recall_both": 0.71667
+  },
+  {
+    "split": "train",
+    "params": {
+      "relative": 0.018,
+      "min_ms": 50
+    },
+    "tp": 566,
+    "fp": 57,
+    "fn": 34,
+    "f1": 0.92559,
+    "recall_both": 0.89
+  },
+  {
+    "split": "train",
+    "params": {
+      "relative": 0.018,
+      "min_ms": 75
+    },
+    "tp": 566,
+    "fp": 29,
+    "fn": 34,
+    "f1": 0.94728,
+    "recall_both": 0.89
+  },
+  {
+    "split": "train",
+    "params": {
+      "relative": 0.018,
+      "min_ms": 90
+    },
+    "tp": 461,
+    "fp": 21,
+    "fn": 139,
+    "f1": 0.85213,
+    "recall_both": 0.715
+  },
+  {
+    "split": "train",
+    "params": {
+      "relative": 0.03,
+      "min_ms": 50
+    },
+    "tp": 562,
+    "fp": 55,
+    "fn": 38,
+    "f1": 0.92358,
+    "recall_both": 0.87167
+  },
+  {
+    "split": "train",
+    "params": {
+      "relative": 0.03,
+      "min_ms": 75
+    },
+    "tp": 562,
+    "fp": 43,
+    "fn": 38,
+    "f1": 0.93278,
+    "recall_both": 0.87167
+  },
+  {
+    "split": "train",
+    "params": {
+      "relative": 0.03,
+      "min_ms": 90
+    },
+    "tp": 462,
+    "fp": 23,
+    "fn": 138,
+    "f1": 0.85161,
+    "recall_both": 0.705
+  },
+  {
+    "split": "validation",
+    "params": {
+      "relative": 0.018,
+      "min_ms": 75
+    },
+    "tp": 198,
+    "fp": 13,
+    "fn": 2,
+    "f1": 0.9635,
+    "recall_both": 0.95
+  },
+  {
+    "split": "validation",
+    "params": {
+      "relative": 0.002,
+      "min_ms": 75
+    },
+    "tp": 199,
+    "fp": 4,
+    "fn": 1,
+    "f1": 0.98759,
+    "recall_both": 0.985
+  },
+  {
+    "split": "validation",
+    "params": {
+      "relative": 0.002,
+      "min_ms": 50
+    },
+    "tp": 199,
+    "fp": 8,
+    "fn": 1,
+    "f1": 0.97789,
+    "recall_both": 0.985
+  },
+  {
+    "split": "validation",
+    "params": {
+      "relative": 0.006,
+      "min_ms": 75
+    },
+    "tp": 199,
+    "fp": 4,
+    "fn": 1,
+    "f1": 0.98759,
+    "recall_both": 0.965
+  },
+  {
+    "split": "test",
+    "params": {
+      "relative": 0.018,
+      "min_ms": 75
+    },
+    "tp": 381,
+    "fp": 11,
+    "fn": 19,
+    "f1": 0.96212,
+    "recall_both": 0.9075
+  },
+  {
+    "split": "test",
+    "params": {
+      "relative": 0.002,
+      "min_ms": 75
+    },
+    "tp": 388,
+    "fp": 12,
+    "fn": 12,
+    "f1": 0.97,
+    "recall_both": 0.9325
+  },
+  {
+    "split": "external",
+    "params": {
+      "relative": 0.018,
+      "min_ms": 75
+    },
+    "tp": 201,
+    "fp": 5,
+    "fn": 11,
+    "f1": 0.96172,
+    "recall_both": 0.92925
+  },
+  {
+    "split": "external",
+    "params": {
+      "relative": 0.002,
+      "min_ms": 75
+    },
+    "tp": 212,
+    "fp": 0,
+    "fn": 0,
+    "f1": 1.0,
+    "recall_both": 1.0
+  }
+]

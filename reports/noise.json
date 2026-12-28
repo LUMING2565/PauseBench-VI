@@ -1,0 +1,74 @@
+[
+  {
+    "snr": 60,
+    "params": {
+      "relative": 0.018,
+      "min_ms": 75
+    },
+    "tp": 201,
+    "fp": 5,
+    "fn": 11,
+    "f1": 0.96172,
+    "recall_both": 0.92925
+  },
+  {
+    "snr": 60,
+    "params": {
+      "relative": 0.002,
+      "min_ms": 75
+    },
+    "tp": 212,
+    "fp": 0,
+    "fn": 0,
+    "f1": 1.0,
+    "recall_both": 1.0
+  },
+  {
+    "snr": 45,
+    "params": {
+      "relative": 0.018,
+      "min_ms": 75
+    },
+    "tp": 201,
+    "fp": 6,
+    "fn": 11,
+    "f1": 0.95943,
+    "recall_both": 0.92925
+  },
+  {
+    "snr": 45,
+    "params": {
+      "relative": 0.002,
+      "min_ms": 75
+    },
+    "tp": 179,
+    "fp": 0,
+    "fn": 33,
+    "f1": 0.9156,
+    "recall_both": 0.81132
+  },
+  {
+    "snr": 35,
+    "params": {
+      "relative": 0.018,
+      "min_ms": 75
+    },
+    "tp": 203,
+    "fp": 7,
+    "fn": 9,
+    "f1": 0.96209,
+    "recall_both": 0.92925
+  },
+  {
+    "snr": 35,
+    "params": {
+      "relative": 0.002,
+      "min_ms": 75
+    },
+    "tp": 18,
+    "fp": 0,
+    "fn": 194,
+    "f1": 0.15652,
+    "recall_both": 0.08019
+  }
+]
